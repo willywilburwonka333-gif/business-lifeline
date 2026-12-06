@@ -137,6 +137,8 @@ function messageForError(error: unknown) {
   if (code.includes("email-already-in-use")) return "That email already has an account. Choose Sign in instead.";
   if (code.includes("invalid-credential")) return "The email or password is incorrect.";
   if (code.includes("weak-password")) return "Use a password with at least six characters.";
+  if (code === "auth/popup-blocked" || code === "auth/operation-not-supported-in-this-environment") return "Google sign-in could not open. Allow pop-ups or open this page in Safari or Chrome. You can also sign in with email.";
+  if (code === "auth/unauthorized-domain" || code === "auth/operation-not-allowed") return "Google sign-in is unavailable on this address. Use the original invitation link and sign in with email, or contact Business Lifeline for help.";
   if (code.includes("popup-closed")) return "Google sign-in was closed before it finished.";
   if (code.includes("permission-denied")) return "Cloud access is locked until the secure Firestore rules are published.";
   if (code.includes("too-many-requests")) return "Too many attempts. Wait briefly and try again.";
@@ -384,7 +386,7 @@ export function FirebaseWorkspace({ children }: { children: ReactNode }) {
       } else {
         await signInWithEmailAndPassword(firebaseAuth, email.trim(), password);
       }
-      setPanelOpen(false);
+      setPanelOpen(pilotInvitePending || createMode);
       setEmail("");
       setPassword("");
     } catch (authError) {
@@ -400,7 +402,7 @@ export function FirebaseWorkspace({ children }: { children: ReactNode }) {
     setError("");
     try {
       await signInWithPopup(firebaseAuth, new GoogleAuthProvider());
-      setPanelOpen(false);
+      setPanelOpen(pilotInvitePending);
     } catch (authError) {
       setError(messageForError(authError));
     } finally {

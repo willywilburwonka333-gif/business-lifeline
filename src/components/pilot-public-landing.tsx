@@ -13,7 +13,7 @@ export function PilotPublicLanding() {
           <p className="judge-lead">Business Lifeline helps Australian small-business owners understand financial pressure and identify possible operational improvements. Our pilot includes a guided Business MRI and Repair Centre, with results reviewed together.</p>
           <div className="judge-actions">
             <a className="button primary large" href="/demo">Try the interactive demo →</a>
-            <a className="button outline large" href="mailto:businesslifelinesupport@gmail.com?subject=Business%20Lifeline%20pilot%20walkthrough">Message Dylan for help</a>
+            <button className="button outline large" type="button" onClick={openAccount}>Pilot sign-in</button>
           </div>
           <p>No account, no payment, and no business records required. You can try a read-only demonstration first and contact Dylan if you want help with your own business.</p>
         </div>
@@ -30,7 +30,7 @@ export function PilotPublicLanding() {
         <div className="judge-story-heading"><p>How the guided pilot works</p><h2>One account. One review. Measurable next steps.</h2></div>
         <div className="judge-story-grid">
           <article><b>01</b><h3>Try the demo</h3><p>Explore three fictional business MRI examples on your own, with no registration.</p></article>
-          <article><b>02</b><h3>Contact Dylan</h3><p>Message us if you want a guided review of your own business figures.</p></article>
+          <article><b>02</b><h3>Contact Dylan</h3><p><a href="mailto:businesslifelinesupport@gmail.com?subject=Business%20Lifeline%20pilot%20walkthrough">Message us</a> if you want a guided review of your own business figures.</p></article>
           <article><b>03</b><h3>Agree on your review</h3><p>We discuss the scope, access and information needed before beginning any real-business work.</p></article>
           <article><b>04</b><h3>Get guided support</h3><p>Your private workspace is enabled only when Business Lifeline approves a pilot.</p></article>
         </div>
