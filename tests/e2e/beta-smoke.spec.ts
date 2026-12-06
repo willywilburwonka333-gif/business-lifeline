@@ -14,8 +14,9 @@ test("public preview loads without exposing customer workspaces or advanced tool
 });
 
 test("registration CTA makes account access available, including on narrow mobile viewports", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
   await page.goto("/");
-  await page.getByRole("button", { name: /Already invited\? Sign in/i }).click();
+  await page.getByRole("button", { name: "Pilot sign-in", exact: true }).click();
   const panel = page.getByRole("region", { name: "Business Lifeline account" });
   await expect(panel).toBeVisible();
   if (await panel.getByText("Firebase configuration missing").isVisible()) {
